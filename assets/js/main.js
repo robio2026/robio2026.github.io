@@ -9,6 +9,8 @@
 (function () {
   "use strict";
 
+  const siteRoot = document.body.dataset.siteRoot || "";
+
   const navItems = [
     { label: "HOME", href: "index.html" },
     { label: "COMMITTEES", href: "committees.html" },
@@ -87,11 +89,11 @@
       return;
     }
 
-    const currentPath = getCurrentPath();
+    const currentPath = document.body.matches(".page-invited-speakers") ? "invited-speakers.html" : getCurrentPath();
     const navList = navItems.map((item) => {
       if (!item.children) {
         const activeClass = currentPath === item.href ? ' class="active"' : '';
-        return `<li><a href="${item.href}"${activeClass}>${item.label}</a></li>`;
+        return `<li><a href="${siteRoot}${item.href}"${activeClass}>${item.label}</a></li>`;
       }
 
       const hasActiveChild = item.children.some((child) => currentPath === child.href);
@@ -99,7 +101,7 @@
       const childrenHtml = item.children
         .map((child) => {
           const childClass = currentPath === child.href ? ' class="active"' : '';
-          return `<li><a href="${child.href}"${childClass}>${child.label}</a></li>`;
+          return `<li><a href="${siteRoot}${child.href}"${childClass}>${child.label}</a></li>`;
         })
         .join('');
 
@@ -117,7 +119,7 @@
 
     const columns = footerColumns.map((column) => {
       const links = column
-        .map((link) => `<a href="${link.href}"><h5${link.className ? ` class="${link.className}"` : ''}>${link.label}</h5></a>`)
+        .map((link) => `<a href="${siteRoot}${link.href}"><h5${link.className ? ` class="${link.className}"` : ''}>${link.label}</h5></a>`)
         .join('');
       return `<div class="col">
         <div class="d-flex flex-column footer-link-column">${links}</div>
@@ -129,8 +131,8 @@
         <div class="container" data-aos="fade-up">
           <div class="row justify-content-between align-items-start g-4">
             <div class="col-auto footer-brand">
-              <a href="index.html" class="logo d-inline-flex align-items-center">
-                <img src="assets/img/logo.png" alt="" class="footer-logo-img">
+              <a href="${siteRoot}index.html" class="logo d-inline-flex align-items-center">
+                <img src="${siteRoot}assets/img/logo.png" alt="" class="footer-logo-img">
               </a>
             </div>
             <div class="col-auto footer-links-wrap">

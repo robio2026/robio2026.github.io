@@ -78,8 +78,9 @@ def detect_face(image: Image.Image) -> tuple[int, int, int, int] | None:
         "haarcascade_profileface.xml",
     ]
     faces: list[tuple[int, int, int, int]] = []
+    cascade_dir = Path(getattr(getattr(cv2, "data", None), "haarcascades", "/usr/share/opencv4/haarcascades"))
     for name in cascades:
-        cascade = cv2.CascadeClassifier(str(Path(cv2.data.haarcascades) / name))
+        cascade = cv2.CascadeClassifier(str(cascade_dir / name))
         detected = cascade.detectMultiScale(
             gray,
             scaleFactor=1.05,

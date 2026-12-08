@@ -1434,6 +1434,78 @@ table th {
   background: rgba(255, 255, 255, 0.14);
 }
 
+.talk-detail {
+  width: min(100% - 2.5rem, 54rem);
+  margin: 2rem auto 4rem;
+}
+
+.talk-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 11rem;
+  align-items: start;
+  gap: 2.5rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #d7dfe5;
+}
+
+.talk-session {
+  color: var(--accent-color);
+  font-weight: 700;
+  margin-bottom: .5rem;
+}
+
+.talk-summary h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.talk-speaker img {
+  width: 160px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: .75rem;
+}
+
+.talk-detail article > section {
+  padding: 1.5rem 0 0;
+  max-width: 76ch;
+  line-height: 1.7;
+}
+
+.talk-detail article > section p {
+  font-size: 21px;
+}
+
+.talk-detail h2 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+@media (max-width: 767px) {
+  .talk-summary {
+    grid-template-columns: 1fr;
+    gap: .5rem;
+  }
+
+  .talk-speaker {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .talk-speaker img {
+    flex: 0 0 auto;
+    margin-bottom: 0;
+  }
+
+  .talk-speaker div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
 .page-committees .committee-ref-photo {
   display: block;
   width: 100%;
@@ -1688,10 +1760,16 @@ table th {
     padding: 24px 0;
   }
 
+  .talk-summary h1,
   .section h2 {
     font-size: 24px;
   }
 
+  .talk-detail h2 {
+    font-size: 21px;
+  }
+
+  .talk-detail article > section p,
   .section p,
   .notice-text {
     font-size: 18px;
@@ -1802,10 +1880,16 @@ table th {
     font-size: clamp(1.4rem, 9vw, 2.4rem);
   }
 
+  .talk-summary h1,
   .section h2 {
     font-size: 20px;
   }
 
+  .talk-detail h2 {
+    font-size: 18px;
+  }
+
+  .talk-detail article > section p,
   .section p,
   .notice-text {
     font-size: 16px;
